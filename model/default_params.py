@@ -9,6 +9,10 @@ Network parameters
 """
 
 default_network_params = {
+    # adds the possibility to build the network from structure file
+    "build_fromfile" : False,
+    # data folder of the structure file
+    "data_path_file" : "data_fromstdp/",
     # coding level [fraction of exc neurons for each memory item]
     "f": 0.10,
     # possibility of overlap between populations

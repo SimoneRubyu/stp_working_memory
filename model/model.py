@@ -55,7 +55,7 @@ model stp_synapse:
         x = 1.0 + (x - 1.0)*exp(-dt/tau_rec)
         u = U + (u - U)*(exp(-dt/tau_fac))
         u = u + U*(1.0 - u)
-        emit_spike(w*u*x, delay)
+        emit_spike(w*u*x)
         x = x - u*x
         t_ls = t
 
@@ -195,13 +195,14 @@ class WMModel:
         self.network_params.update({'background_input': background_input})
 
 
-    def add_item_loading_signals(self, pop_id:list=[0], origin:list=[1000.0]):
+    def add_item_loading_signals(self, pop_id:list=[0], origin:list=[1000.0], t_stop:list=[0.0]):
         """
         Add item loading signal to the pop_id-th excitatory population using the parameters previously given.
 
         Args:
             pop_id (list of int): population ID to which the items are loaded.
             origin (list of float): the origin of the item loading stimulations (in ms).
+            t_stop (list of float): duration of the item loading stimulations (in ms).
 
         """
 
@@ -216,7 +217,8 @@ class WMModel:
             item_loading = {
                 'nstim': len(pop_id) ,
                 'pop_id': pop_id,
-                'origin': origin
+                'origin': origin,
+                'stop' : t_stop
                 }
 
             self.network_params.update({'item_loading': item_loading})
@@ -346,7 +348,7 @@ class WMModel:
                                              "V_reset": self.network_params["neur_params"]["V_reset"][0],
                                              "E_L": self.network_params["neur_params"]["E_L"][0],
                                              "V_m": self.network_params["neur_params"]["V_m"][0]})
-        
+        print("exc ids: ", self.exc_population)
         #whole inh neurons
         self.inh_population = nest.Create("iaf_psc_exp", self.network_params["N_inh"])
         nest.SetStatus(self.inh_population, {"tau_m" : self.network_params["neur_params"]["tau"][1],
@@ -355,7 +357,7 @@ class WMModel:
                                              "V_reset" : self.network_params["neur_params"]["V_reset"][1],
                                              "E_L" : self.network_params["neur_params"]["E_L"][1],
                                              "V_m" : self.network_params["neur_params"]["V_m"][1]})
-        
+        print("inh ids: ", self.inh_population)
         
         if(self.network_params["overlap"]):
             # subpopulations chosen randomly
@@ -480,16 +482,18 @@ class WMModel:
         eta_exc = self.network_params["eta_exc"]
         Sigma_exc = 0.0 #self.network_params["Sigma_exc"] #0.0
         origin = self.network_params["item_loading"]["origin"]
+        t_stop = self.network_params["item_loading"]["stop"]
 
         for item in range(self.network_params["item_loading"]["nstim"]):
             cue, std_cue = noise_params(eta_exc*(self.network_params["stimulation_params"]["A_cue"]-1.0), Sigma_exc, self.network_params["neur_params"]["tau"][0], dt=self.network_params["stimulation_params"]["dt_external_stim"])
             rate_cue, _ = get_rate_and_weight_poisson(eta_exc*(self.network_params["stimulation_params"]["A_cue"]-1.0), Sigma_exc, self.network_params["neur_params"]["tau"][0])
             if(self.network_params["poisson_bkg"]["allow"]):
+                print("Item loading signal {}: rate {} Hz".format(item, rate_cue))
                 I_cue = nest.Create("poisson_generator")
                 nest.SetStatus(I_cue, {"rate" : rate_cue,
                                    "origin" : origin[item],
                                    "start" : 0.0,
-                                   "stop" : self.network_params["stimulation_params"]["T_cue"]})
+                                   "stop" : t_stop[item]})
             else:
                 I_cue = nest.Create("noise_generator")
                 nest.SetStatus(I_cue, {"mean" : cue,
@@ -497,7 +501,7 @@ class WMModel:
                                     "dt" : self.network_params["stimulation_params"]["dt_external_stim"],
                                     "origin" : origin[item],
                                     "start" : 0.0,
-                                    "stop" : self.network_params["stimulation_params"]["T_cue"]})
+                                    "stop" : t_stop[item]})
                 
             self.item_loading_signals.append(I_cue)
 
@@ -526,8 +530,8 @@ class WMModel:
                 I_cue = nest.Create("poisson_generator")
                 nest.SetStatus(I_cue, {"rate" : rate_cue,
                                     "origin" : origin[i],
-                                   "start" : 0.0,
-                                   "stop" : self.network_params["stimulation_params"]["T_reac"]})
+                                    "start" : 0.0,
+                                    "stop" : self.network_params["stimulation_params"]["T_reac"]})
 
 
             else:
@@ -1022,9 +1026,80 @@ class WMModel:
             pop_id = self.simulation_params["recording_params"]["pop_recorded"][i]
             N_neurons_recorded = int(self.network_params["N_exc"]*self.f*self.simulation_params["recording_params"]["fraction_pop_recorded"])
             nest.Connect(self.exc_populations[pop_id][0:N_neurons_recorded], self.spike_recorders[i])
-
+            if i == 5: # non selective population
+                N_neur_non_sel = int(self.network_params["N_exc"]*(1.0 - self.f*self.p)*self.simulation_params["recording_params"]["fraction_pop_recorded"])
+                nest.Connect(self.exc_populations[pop_id][0:N_neur_non_sel], self.spike_recorders[i])
+            
         print("Done")
     
+    def connect_populations_fromfile(self):
+        data = np.loadtxt(self.network_params["data_path_file"] + "network_structure.dat")
+
+        # clean the data
+        # the id of the neurons are from 2 to 1001
+        data_filtered = data[(data[:, 1] <= 1001)]
+
+        ordered_ids = np.argsort(data_filtered[:,0])
+        data_ordered = data_filtered[ordered_ids]
+
+        # separate the exc to exc connection from the others
+        mask = (data_ordered[:,0] <= 801) & (data_ordered[:,1] <= 801)
+        data_excTOexc = data_ordered[mask]
+        data_other = data_ordered[~mask]
+
+        sources_excTOexc = data_excTOexc[:, 0].astype(int) - 1
+        targets_excTOexc = data_excTOexc[:, 1].astype(int) - 1
+        weights_excTOexc = data_excTOexc[:, 2]
+        delays_excTOexc = data_excTOexc[:, 3]
+
+        sources_other = data_other[:, 0].astype(int) - 1
+        targets_other = data_other[:, 1].astype(int) - 1
+        weights_other = data_other[:, 2]
+        delays_other = data_other[:, 3]
+
+        # parameters
+        #definition of u and x initial values and their standard deviations
+        u0_mean = self.network_params["stp_params"]["u0"]
+        u0_std = self.network_params["stp_params"]["u0_normal_dist"]["std"]
+        x0_mean = self.network_params["stp_params"]["x0"]
+        #parameters for the truncated distribution of u
+        my_start = 0
+        my_stop = 1 
+        start, stop = (my_start - u0_mean) / u0_std, (my_stop - u0_mean) / u0_std
+
+        #definition of tau_F and tau_D mean value and their standard deviations
+        tauF_mean = self.network_params["stp_params"]["tau_F"]
+        tauF_std = self.network_params["stp_params"]["tauF_normal_dist"]["std"]
+        tauD_mean = self.network_params["stp_params"]["tau_D"]
+        tauD_std = self.network_params["stp_params"]["tauD_normal_dist"]["std"]
+        #parameters for the truncated distribution of tau_f
+        my_start_tau = 1
+        my_stop_tau = 6000
+        start_tauf, stop_tauf = (my_start_tau - tauF_mean) / tauF_std, (my_stop_tau - tauF_mean) / tauF_std
+        #parameters for the truncated distribution of tau_d
+        start_taud, stop_taud = (my_start_tau - tauD_mean) / tauD_std, (my_stop_tau - tauD_mean) / tauD_std
+
+        #Setting the seed for the truncated normal distribution
+        seed_truncnorm = np.random.seed(seed=self.simulation_params["master_seed"])
+
+        # connect of the static synapses
+        conn_dict = {'rule': 'one_to_one'}
+        syn_dict = {'synapse_model' : 'static_synapse',
+                    'weight' : weights_other,
+                    'delay' : delays_other}
+        nest.Connect(sources_other, targets_other, conn_dict, syn_dict)
+
+        # connection of the stp synapses
+        conn_dict = {'rule': 'one_to_one'}
+        syn_dict = {"synapse_model": 'stp_synapse',
+                    "weight": weights_excTOexc,
+                    "delay": delays_excTOexc,
+                    "tau_rec": truncnorm.rvs(start_taud, stop_taud, loc=tauD_mean, scale=tauD_std, size=len(sources_excTOexc), random_state = seed_truncnorm) if self.network_params["stp_params"]["tauD_normal_dist"]["allow"] else tauD_mean,
+                    "tau_fac": truncnorm.rvs(start_tauf, stop_tauf, loc=tauF_mean, scale=tauF_std, size=len(sources_excTOexc), random_state = seed_truncnorm) if self.network_params["stp_params"]["tauF_normal_dist"]["allow"] else tauF_mean,
+                    "U": self.network_params["stp_params"]["U"],
+                    "u": truncnorm.rvs(start, stop, loc=u0_mean, scale=u0_std, size=len(sources_excTOexc), random_state = seed_truncnorm) if self.network_params["stp_params"]["u0_normal_dist"]["allow"] else u0_mean,
+                    "x": np.random.uniform(low=my_start, high=my_stop, size=len(sources_excTOexc)) if self.network_params["stp_params"]["x0_uniform_dist"]["allow"] else x0_mean}
+        nest.Connect(sources_excTOexc, targets_excTOexc, conn_dict, syn_dict)
     
     def build_network(self):
         """
@@ -1041,7 +1116,10 @@ class WMModel:
         t1 = time.time()
         print("Nodes created in {:.2} s.".format(t1-t0))
         print("Connecting nodes...")
-        self.connect_populations()
+        if self.network_params["build_fromfile"]:
+            self.connect_populations_fromfile()
+        else:
+            self.connect_populations()
         self.connect_external_inputs()
         self.connect_recording_devices()
         t2 = time.time()
@@ -1112,20 +1190,26 @@ class WMModel:
         """
         axfont=19
         title=20
-        fig, ax = plt.subplots()
+        fig, ax = plt.subplots(figsize=(15,10))
         plt.title("Raster plot", fontsize=title)
         colors = ["blue", "red", "green", "orange", "olive"]
+        if len(self.spike_recorders) == 6:
+            colors.append("purple")
         for i in range(len(self.spike_recorders)):
             sr = self.spike_recorders[i].get("events")
             ax.plot(sr["times"], sr["senders"], '.', color = colors[i%len(colors)], label="Selective population {}".format(self.simulation_params["recording_params"]["pop_recorded"][i]))
+            if i == 5:
+                ax.plot(sr["times"], sr["senders"], '.', color = colors[i%len(colors)], label="Non-selective population")
+
         ax.set_ylabel("# cell", fontsize=axfont)
         ax.set_xlabel("Time [ms]", fontsize=axfont)
         ax.tick_params(labelsize=axfont)
-        for i in range(self.network_params["item_loading"]["nstim"]):
-            if(i==0):
-                ax.axvspan(self.network_params["item_loading"]["origin"][i], self.network_params["item_loading"]["origin"][i]+self.network_params["stimulation_params"]["T_cue"], alpha=0.5, color='grey', label="Item Loading")
-            else:
-                ax.axvspan(self.network_params["item_loading"]["origin"][i], self.network_params["item_loading"]["origin"][i]+self.network_params["stimulation_params"]["T_cue"], alpha=0.5, color='grey')
+        if ("item_loading" in self.network_params):
+            for i in range(self.network_params["item_loading"]["nstim"]):
+                if(i==0):
+                    ax.axvspan(self.network_params["item_loading"]["origin"][i], self.network_params["item_loading"]["origin"][i]+self.network_params["item_loading"]["stop"][i], alpha=0.5, color='grey', label="Item Loading")
+                else:
+                    ax.axvspan(self.network_params["item_loading"]["origin"][i], self.network_params["item_loading"]["origin"][i]+self.network_params["item_loading"]["stop"][i], alpha=0.5, color='grey')
         if("nonspecific_readout_signals" in self.network_params):
             for i in range(self.network_params["nonspecific_readout_signals"]["nstim"]):
                 if(i==0):
@@ -1148,8 +1232,8 @@ class WMModel:
 
         lines, labels = ax.get_legend_handles_labels()
         ax.legend(lines, labels, fontsize=axfont, loc = 'upper right')
-        fig.set_size_inches(32, 18)
+        #fig.set_size_inches(32, 18)
         if(self.simulation_params["recording_params"]["save_to_file"]==True):
             plt.savefig(self.simulation_params['data_path'] + "raster_plot.png", format='png')
-        plt.draw()
+        # plt.draw()
         

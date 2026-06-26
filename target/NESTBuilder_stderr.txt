@@ -1,0 +1,177 @@
+
+-------------------------------------------------------
+nestml_04572a0a986748aeaef7e7cf77a4ecca_module Configuration Summary
+-------------------------------------------------------
+
+C++ compiler         : /home/rubiu/miniforge3/envs/nestle/bin/x86_64-conda-linux-gnu-c++
+Build static libs    : OFF
+C++ compiler flags   : -fvisibility-inlines-hidden -fmessage-length=0 -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -pipe -isystem /home/rubiu/miniforge3/envs/nestle/include
+NEST compiler flags  : -fvisibility-inlines-hidden -fmessage-length=0 -march=nocona -mtune=haswell -ftree-vectorize -fPIC -fstack-protector-strong -fno-plt -O2 -ffunction-sections -pipe -isystem /home/rubiu/miniforge3/envs/nestle/include -fdebug-prefix-map=/home/conda/feedstock_root/build_artifacts/nest-simulator_1753334375709/work=/usr/local/src/conda/nest-simulator-3.8 -fdebug-prefix-map=/home/rubiu/miniforge3/envs/nestle=/usr/local/src/conda-prefix -lrt -std=c++17 -Wall -fopenmp -O2 -fdiagnostics-color=auto
+NEST include dirs    :  -I/home/rubiu/miniforge3/envs/nestle/include/nest -I/home/rubiu/miniforge3/envs/nestle/include -I/home/rubiu/miniforge3/envs/nestle/include -I/home/rubiu/miniforge3/envs/nestle/include -I/home/rubiu/miniforge3/envs/nestle/include
+NEST libraries flags : -L/home/rubiu/miniforge3/envs/nestle/lib/nest -lnest -lsli /home/rubiu/miniforge3/envs/nestle/x86_64-conda-linux-gnu/sysroot/usr/lib/libpthread.so
+
+-------------------------------------------------------
+
+You can now build and install 'nestml_04572a0a986748aeaef7e7cf77a4ecca_module' using
+  make
+  make install
+
+The library file libnestml_04572a0a986748aeaef7e7cf77a4ecca_module.so will be installed to
+  /tmp/nestml_target_jl_jr05c
+The module can be loaded into NEST using
+  (nestml_04572a0a986748aeaef7e7cf77a4ecca_module) Install       (in SLI)
+  nest.Install(nestml_04572a0a986748aeaef7e7cf77a4ecca_module)   (in PyNEST)
+
+In file included from /home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/nestml_04572a0a986748aeaef7e7cf77a4ecca_module.cpp:32:
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h: In instantiation of 'nest::stp_synapse_nestml::stp_synapse_nestml<targetidentifierT>::stp_synapse_nestml() [with targetidentifierT = nest::TargetIdentifierPtrRport]':
+/home/rubiu/miniforge3/envs/nestle/include/nest/connector_model.h:164:25:   required from 'nest::GenericConnectorModel<ConnectionT>::GenericConnectorModel(std::string) [with ConnectionT = nest::stp_synapse_nestml::stp_synapse_nestml<nest::TargetIdentifierPtrRport>; std::string = std::__cxx11::basic_string<char>]'
+  164 |     , receptor_type_( 0 )
+      |                         ^
+/home/rubiu/miniforge3/envs/nestle/include/nest/model_manager_impl.h:62:5:   required from 'void nest::ModelManager::register_connection_model(const std::string&) [with ConnectionT = nest::stp_synapse_nestml::stp_synapse_nestml; std::string = std::__cxx11::basic_string<char>]'
+   62 |     new GenericConnectorModel< ConnectionT< TargetIdentifierPtrRport > >( "dummy" );
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/rubiu/miniforge3/envs/nestle/include/nest/nest_impl.h:37:70:   required from 'void nest::register_connection_model(const std::string&) [with ConnectorModelT = stp_synapse_nestml::stp_synapse_nestml; std::string = std::__cxx11::basic_string<char>]'
+   37 |   kernel().model_manager.register_connection_model< ConnectorModelT >( name );
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h:488:50:   required from here
+  488 |   register_connection_model< stp_synapse_nestml >( name );
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h:619:16: warning: unused variable '__timestep' [-Wunused-variable]
+  619 |   const double __timestep = Time::get_resolution().get_ms();  // do not remove, this is necessary for the timestep() function
+      |                ^~~~~~~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h: In instantiation of 'void nest::stp_synapse_nestml::stp_synapse_nestml<targetidentifierT>::recompute_internal_variables() [with targetidentifierT = nest::TargetIdentifierPtrRport]':
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h:630:3:   required from 'nest::stp_synapse_nestml::stp_synapse_nestml<targetidentifierT>::stp_synapse_nestml() [with targetidentifierT = nest::TargetIdentifierPtrRport]'
+  630 |   recompute_internal_variables();
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/rubiu/miniforge3/envs/nestle/include/nest/connector_model.h:164:25:   required from 'nest::GenericConnectorModel<ConnectionT>::GenericConnectorModel(std::string) [with ConnectionT = nest::stp_synapse_nestml::stp_synapse_nestml<nest::TargetIdentifierPtrRport>; std::string = std::__cxx11::basic_string<char>]'
+  164 |     , receptor_type_( 0 )
+      |                         ^
+/home/rubiu/miniforge3/envs/nestle/include/nest/model_manager_impl.h:62:5:   required from 'void nest::ModelManager::register_connection_model(const std::string&) [with ConnectionT = nest::stp_synapse_nestml::stp_synapse_nestml; std::string = std::__cxx11::basic_string<char>]'
+   62 |     new GenericConnectorModel< ConnectionT< TargetIdentifierPtrRport > >( "dummy" );
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/rubiu/miniforge3/envs/nestle/include/nest/nest_impl.h:37:70:   required from 'void nest::register_connection_model(const std::string&) [with ConnectorModelT = stp_synapse_nestml::stp_synapse_nestml; std::string = std::__cxx11::basic_string<char>]'
+   37 |   kernel().model_manager.register_connection_model< ConnectorModelT >( name );
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h:488:50:   required from here
+  488 |   register_connection_model< stp_synapse_nestml >( name );
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h:601:16: warning: unused variable '__timestep' [-Wunused-variable]
+  601 |   const double __timestep = Time::get_resolution().get_ms();  // do not remove, this is necessary for the timestep() function
+      |                ^~~~~~~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h: In instantiation of 'nest::stp_synapse_nestml::stp_synapse_nestml<targetidentifierT>::stp_synapse_nestml() [with targetidentifierT = nest::TargetIdentifierIndex]':
+/home/rubiu/miniforge3/envs/nestle/include/nest/connector_model.h:164:25:   required from 'nest::GenericConnectorModel<ConnectionT>::GenericConnectorModel(std::string) [with ConnectionT = nest::stp_synapse_nestml::stp_synapse_nestml<nest::TargetIdentifierIndex>; std::string = std::__cxx11::basic_string<char>]'
+  164 |     , receptor_type_( 0 )
+      |                         ^
+/home/rubiu/miniforge3/envs/nestle/include/nest/model_manager_impl.h:103:34:   required from 'void nest::ModelManager::register_specific_connection_model_(const std::string&) [with CompleteConnecionT = nest::stp_synapse_nestml::stp_synapse_nestml<nest::TargetIdentifierIndex>; std::string = std::__cxx11::basic_string<char>]'
+  103 |     ConnectorModel* conn_model = new GenericConnectorModel< CompleteConnectionT >( name );
+      |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/rubiu/miniforge3/envs/nestle/include/nest/model_manager_impl.h:67:80:   required from 'void nest::ModelManager::register_connection_model(const std::string&) [with ConnectionT = nest::stp_synapse_nestml::stp_synapse_nestml; std::string = std::__cxx11::basic_string<char>]'
+   67 |     register_specific_connection_model_< ConnectionT< TargetIdentifierIndex > >( name + "_hpc" );
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/rubiu/miniforge3/envs/nestle/include/nest/nest_impl.h:37:70:   required from 'void nest::register_connection_model(const std::string&) [with ConnectorModelT = stp_synapse_nestml::stp_synapse_nestml; std::string = std::__cxx11::basic_string<char>]'
+   37 |   kernel().model_manager.register_connection_model< ConnectorModelT >( name );
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h:488:50:   required from here
+  488 |   register_connection_model< stp_synapse_nestml >( name );
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h:619:16: warning: unused variable '__timestep' [-Wunused-variable]
+  619 |   const double __timestep = Time::get_resolution().get_ms();  // do not remove, this is necessary for the timestep() function
+      |                ^~~~~~~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h: In instantiation of 'void nest::stp_synapse_nestml::stp_synapse_nestml<targetidentifierT>::recompute_internal_variables() [with targetidentifierT = nest::TargetIdentifierIndex]':
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h:630:3:   required from 'nest::stp_synapse_nestml::stp_synapse_nestml<targetidentifierT>::stp_synapse_nestml() [with targetidentifierT = nest::TargetIdentifierIndex]'
+  630 |   recompute_internal_variables();
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/rubiu/miniforge3/envs/nestle/include/nest/connector_model.h:164:25:   required from 'nest::GenericConnectorModel<ConnectionT>::GenericConnectorModel(std::string) [with ConnectionT = nest::stp_synapse_nestml::stp_synapse_nestml<nest::TargetIdentifierIndex>; std::string = std::__cxx11::basic_string<char>]'
+  164 |     , receptor_type_( 0 )
+      |                         ^
+/home/rubiu/miniforge3/envs/nestle/include/nest/model_manager_impl.h:103:34:   required from 'void nest::ModelManager::register_specific_connection_model_(const std::string&) [with CompleteConnecionT = nest::stp_synapse_nestml::stp_synapse_nestml<nest::TargetIdentifierIndex>; std::string = std::__cxx11::basic_string<char>]'
+  103 |     ConnectorModel* conn_model = new GenericConnectorModel< CompleteConnectionT >( name );
+      |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/rubiu/miniforge3/envs/nestle/include/nest/model_manager_impl.h:67:80:   required from 'void nest::ModelManager::register_connection_model(const std::string&) [with ConnectionT = nest::stp_synapse_nestml::stp_synapse_nestml; std::string = std::__cxx11::basic_string<char>]'
+   67 |     register_specific_connection_model_< ConnectionT< TargetIdentifierIndex > >( name + "_hpc" );
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+/home/rubiu/miniforge3/envs/nestle/include/nest/nest_impl.h:37:70:   required from 'void nest::register_connection_model(const std::string&) [with ConnectorModelT = stp_synapse_nestml::stp_synapse_nestml; std::string = std::__cxx11::basic_string<char>]'
+   37 |   kernel().model_manager.register_connection_model< ConnectorModelT >( name );
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h:488:50:   required from here
+  488 |   register_connection_model< stp_synapse_nestml >( name );
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h:601:16: warning: unused variable '__timestep' [-Wunused-variable]
+  601 |   const double __timestep = Time::get_resolution().get_ms();  // do not remove, this is necessary for the timestep() function
+      |                ^~~~~~~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h: In instantiation of 'bool nest::stp_synapse_nestml::stp_synapse_nestml<targetidentifierT>::send(nest::Event&, nest::nest_thread_t, const nest::stp_synapse_nestml::stp_synapse_nestmlCommonSynapseProperties&) [with targetidentifierT = nest::TargetIdentifierPtrRport; nest::nest_thread_t = long unsigned int]':
+/home/rubiu/miniforge3/envs/nestle/include/nest/connector_base.h:391:22:   required from 'void nest::Connector<ConnectionT>::send_to_all(size_t, const std::vector<nest::ConnectorModel*>&, nest::Event&) [with ConnectionT = nest::stp_synapse_nestml::stp_synapse_nestml<nest::TargetIdentifierPtrRport>; size_t = long unsigned int]'
+  391 |       C_[ lcid ].send( e, tid, cp );
+      |       ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+/home/rubiu/miniforge3/envs/nestle/include/nest/connector_base.h:383:3:   required from here
+  383 |   send_to_all( const size_t tid, const std::vector< ConnectorModel* >& cm, Event& e ) override
+      |   ^~~~~~~~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h:468:12: warning: variable 'get_t' set but not used [-Wunused-but-set-variable]
+  468 |       auto get_t = [__t_spike](){ return __t_spike; };    // do not remove, this is in case the predefined time variable ``t`` is used in the NESTML model
+      |            ^~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h:381:12: warning: variable '__timestep' set but not used [-Wunused-but-set-variable]
+  381 |     double __timestep;    // do not remove, this is necessary for the timestep() function
+      |            ^~~~~~~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h:392:10: warning: variable 'get_thread' set but not used [-Wunused-but-set-variable]
+  392 |     auto get_thread = [tid]()
+      |          ^~~~~~~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h:403:16: warning: unused variable 'pre_before_post_update' [-Wunused-variable]
+  403 |     const bool pre_before_post_update = 0;
+      |                ^~~~~~~~~~~~~~~~~~~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h:418:18: warning: unused variable '_tr_t' [-Wunused-variable]
+  418 |     const double _tr_t = __t_spike - __dendritic_delay;
+      |                  ^~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h: In instantiation of 'bool nest::stp_synapse_nestml::stp_synapse_nestml<targetidentifierT>::send(nest::Event&, nest::nest_thread_t, const nest::stp_synapse_nestml::stp_synapse_nestmlCommonSynapseProperties&) [with targetidentifierT = nest::TargetIdentifierIndex; nest::nest_thread_t = long unsigned int]':
+/home/rubiu/miniforge3/envs/nestle/include/nest/connector_base.h:391:22:   required from 'void nest::Connector<ConnectionT>::send_to_all(size_t, const std::vector<nest::ConnectorModel*>&, nest::Event&) [with ConnectionT = nest::stp_synapse_nestml::stp_synapse_nestml<nest::TargetIdentifierIndex>; size_t = long unsigned int]'
+  391 |       C_[ lcid ].send( e, tid, cp );
+      |       ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+/home/rubiu/miniforge3/envs/nestle/include/nest/connector_base.h:383:3:   required from here
+  383 |   send_to_all( const size_t tid, const std::vector< ConnectorModel* >& cm, Event& e ) override
+      |   ^~~~~~~~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h:468:12: warning: variable 'get_t' set but not used [-Wunused-but-set-variable]
+  468 |       auto get_t = [__t_spike](){ return __t_spike; };    // do not remove, this is in case the predefined time variable ``t`` is used in the NESTML model
+      |            ^~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h:381:12: warning: variable '__timestep' set but not used [-Wunused-but-set-variable]
+  381 |     double __timestep;    // do not remove, this is necessary for the timestep() function
+      |            ^~~~~~~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h:392:10: warning: variable 'get_thread' set but not used [-Wunused-but-set-variable]
+  392 |     auto get_thread = [tid]()
+      |          ^~~~~~~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h:403:16: warning: unused variable 'pre_before_post_update' [-Wunused-variable]
+  403 |     const bool pre_before_post_update = 0;
+      |                ^~~~~~~~~~~~~~~~~~~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h:418:18: warning: unused variable '_tr_t' [-Wunused-variable]
+  418 |     const double _tr_t = __t_spike - __dendritic_delay;
+      |                  ^~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h: In instantiation of 'void nest::stp_synapse_nestml::stp_synapse_nestml<targetidentifierT>::update_internal_state_(double, double, const nest::stp_synapse_nestml::stp_synapse_nestmlCommonSynapseProperties&) [with targetidentifierT = nest::TargetIdentifierPtrRport]':
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h:416:5:   required from 'bool nest::stp_synapse_nestml::stp_synapse_nestml<targetidentifierT>::send(nest::Event&, nest::nest_thread_t, const nest::stp_synapse_nestml::stp_synapse_nestmlCommonSynapseProperties&) [with targetidentifierT = nest::TargetIdentifierPtrRport; nest::nest_thread_t = long unsigned int]'
+  416 |     update_internal_state_(t_lastspike_, __t_spike - t_lastspike_, cp);
+      |     ^~~~~~~~~~~~~~~~~~~~~~
+/home/rubiu/miniforge3/envs/nestle/include/nest/connector_base.h:391:22:   required from 'void nest::Connector<ConnectionT>::send_to_all(size_t, const std::vector<nest::ConnectorModel*>&, nest::Event&) [with ConnectionT = nest::stp_synapse_nestml::stp_synapse_nestml<nest::TargetIdentifierPtrRport>; size_t = long unsigned int]'
+  391 |       C_[ lcid ].send( e, tid, cp );
+      |       ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+/home/rubiu/miniforge3/envs/nestle/include/nest/connector_base.h:383:3:   required from here
+  383 |   send_to_all( const size_t tid, const std::vector< ConnectorModel* >& cm, Event& e ) override
+      |   ^~~~~~~~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h:681:18: warning: unused variable '__timestep' [-Wunused-variable]
+  681 |     const double __timestep = timestep;  // do not remove, this is necessary for the timestep() function
+      |                  ^~~~~~~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h:682:10: warning: variable 'get_t' set but not used [-Wunused-but-set-variable]
+  682 |     auto get_t = [t_start](){ return t_start; };   // do not remove, this is in case the predefined time variable ``t`` is used in the NESTML model
+      |          ^~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h: In instantiation of 'void nest::stp_synapse_nestml::stp_synapse_nestml<targetidentifierT>::update_internal_state_(double, double, const nest::stp_synapse_nestml::stp_synapse_nestmlCommonSynapseProperties&) [with targetidentifierT = nest::TargetIdentifierIndex]':
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h:416:5:   required from 'bool nest::stp_synapse_nestml::stp_synapse_nestml<targetidentifierT>::send(nest::Event&, nest::nest_thread_t, const nest::stp_synapse_nestml::stp_synapse_nestmlCommonSynapseProperties&) [with targetidentifierT = nest::TargetIdentifierIndex; nest::nest_thread_t = long unsigned int]'
+  416 |     update_internal_state_(t_lastspike_, __t_spike - t_lastspike_, cp);
+      |     ^~~~~~~~~~~~~~~~~~~~~~
+/home/rubiu/miniforge3/envs/nestle/include/nest/connector_base.h:391:22:   required from 'void nest::Connector<ConnectionT>::send_to_all(size_t, const std::vector<nest::ConnectorModel*>&, nest::Event&) [with ConnectionT = nest::stp_synapse_nestml::stp_synapse_nestml<nest::TargetIdentifierIndex>; size_t = long unsigned int]'
+  391 |       C_[ lcid ].send( e, tid, cp );
+      |       ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+/home/rubiu/miniforge3/envs/nestle/include/nest/connector_base.h:383:3:   required from here
+  383 |   send_to_all( const size_t tid, const std::vector< ConnectorModel* >& cm, Event& e ) override
+      |   ^~~~~~~~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h:681:18: warning: unused variable '__timestep' [-Wunused-variable]
+  681 |     const double __timestep = timestep;  // do not remove, this is necessary for the timestep() function
+      |                  ^~~~~~~~~~
+/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/stp_synapse_nestml.h:682:10: warning: variable 'get_t' set but not used [-Wunused-but-set-variable]
+  682 |     auto get_t = [t_start](){ return t_start; };   // do not remove, this is in case the predefined time variable ``t`` is used in the NESTML model
+      |          ^~~~~
