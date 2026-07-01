@@ -18,7 +18,7 @@
  *  You should have received a copy of the GNU General Public License
  *  along with NEST.  If not, see <http://www.gnu.org/licenses/>.
  *
- *  Generated from NESTML 8.3.0 at time: 2026-06-26 17:08:05.471021
+ *  Generated from NESTML 8.3.0 at time: 2026-06-29 16:38:12.559939
 **/
 
 #ifndef STP_SYNAPSE_NESTML_H

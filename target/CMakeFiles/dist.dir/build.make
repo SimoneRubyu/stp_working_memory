@@ -67,7 +67,7 @@ include CMakeFiles/dist.dir/compiler_depend.make
 include CMakeFiles/dist.dir/progress.make
 
 CMakeFiles/dist:
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Creating a source distribution from nestml_04572a0a986748aeaef7e7cf77a4ecca_module..."
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Creating a source distribution from nestml_d4e3ea233c764222ae38be923b259f5e_module..."
 	/usr/bin/gmake package_source
 
 CMakeFiles/dist.dir/codegen:

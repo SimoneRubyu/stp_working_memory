@@ -33,7 +33,7 @@ n_inh_neurons = ff_network_params["N_inh"]
 # Fig 2C - 24.1 (bi-stable activity with asynchronous spiking activity)
 
 # average variation of membrane potential elicited by external current [mV]
-eta_exc = 23.7
+eta_exc = 22.7
 # short-term plasticity variable u at the beginning of the simulation
 u_start = 0.19
 # network params dict

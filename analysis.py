@@ -749,7 +749,7 @@ n = 1
 for i in range(0, n):
     #data_path = "data" + str(i) + "/"
 
-    data_path = "__data_path__" + "/"
+    data_path = "data/"
     #data_path = "data_1" + "/"
     ### import network and simulation parameters
     

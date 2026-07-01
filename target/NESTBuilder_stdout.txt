@@ -4,13 +4,13 @@
 -- Check for working CXX compiler: /home/rubiu/miniforge3/envs/nestle/bin/x86_64-conda-linux-gnu-c++ - skipped
 -- Detecting CXX compile features
 -- Detecting CXX compile features - done
--- Configuring done (1.1s)
+-- Configuring done (1.0s)
 -- Generating done (0.0s)
 -- Build files have been written to: /home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target
-[ 50%] Building CXX object CMakeFiles/nestml_04572a0a986748aeaef7e7cf77a4ecca_module_module.dir/nestml_04572a0a986748aeaef7e7cf77a4ecca_module.cpp.o
-[100%] Linking CXX shared module nestml_04572a0a986748aeaef7e7cf77a4ecca_module.so
-[100%] Built target nestml_04572a0a986748aeaef7e7cf77a4ecca_module_module
-[100%] Built target nestml_04572a0a986748aeaef7e7cf77a4ecca_module_module
+[ 50%] Building CXX object CMakeFiles/nestml_d4e3ea233c764222ae38be923b259f5e_module_module.dir/nestml_d4e3ea233c764222ae38be923b259f5e_module.cpp.o
+[100%] Linking CXX shared module nestml_d4e3ea233c764222ae38be923b259f5e_module.so
+[100%] Built target nestml_d4e3ea233c764222ae38be923b259f5e_module_module
+[100%] Built target nestml_d4e3ea233c764222ae38be923b259f5e_module_module
 Install the project...
 -- Install configuration: ""
--- Installing: /tmp/nestml_target_jl_jr05c/nestml_04572a0a986748aeaef7e7cf77a4ecca_module.so
+-- Installing: /tmp/nestml_target__p02vpgw/nestml_d4e3ea233c764222ae38be923b259f5e_module.so

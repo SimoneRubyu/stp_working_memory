@@ -27,6 +27,10 @@ u_start = 0.19
 # network params dict
 # here add the parameters to be edited. The rest of the parameters are in model/default_params.py
 network_p = {
+    # number of excitatory neurons
+    'N_exc' : 800,
+    # number of inhibitory neurons
+    'N_inh' : 200,
     # excitatory input current [mV]
     'eta_exc': eta_exc,
     'poisson_bkg':{'allow': True},
@@ -39,8 +43,8 @@ network_p = {
                     'tauD_normal_dist' : {'allow' : False, 'std' : 55}},
     'syn_params' : {'autapses' : True, 'multapses' : False, 
                     'Jp_lognormal_dist' : {'allow' : False, 'std' : 0.36},
-                    'Jb_lognormal_dist' : {'allow' : True, 'std' : 0.08},
-                    'facil_frac' : 0.9}}
+                    'Jb_lognormal_dist' : {'allow' : False, 'std' : 0.08},
+                    'facil_frac' : 1.0}}
 
 # presimulation time (i.e. time in which the network stays in the spontaneous activity)
 tpresim = 3000.0
