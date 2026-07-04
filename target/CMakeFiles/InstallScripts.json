@@ -1,7 +1,7 @@
 {
 	"InstallScripts" : 
 	[
-		"/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/cmake_install.cmake"
+		"/home/rubiu/stp_working_memory/target/cmake_install.cmake"
 	],
 	"Parallel" : false
 }

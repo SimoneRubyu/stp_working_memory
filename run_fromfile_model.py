@@ -57,7 +57,7 @@ network_p = {
                     'x0_uniform_dist' : {'allow' : True},
                     'tauF_normal_dist' : {'allow' : False, 'std' : 375},
                     'tauD_normal_dist' : {'allow' : False, 'std' : 55}},
-    'syn_params' : {'autapses' : True, 'multapses' : False, 
+    'syn_params' : {'autapses' : True, 'multapses' : True, 
                     'Jp_lognormal_dist' : {'allow' : False, 'std' : 0.36},
                     'Jb_lognormal_dist' : {'allow' : False, 'std' : 0.08},
                     'facil_frac' : 1.0}}
@@ -90,7 +90,7 @@ simulation_p = {
         # save spike data to file
         "save_to_file" : True,
         # save STP data to file
-        "stp_recording" : False,
+        "stp_recording" : True,
         # selective population for which the STP params (i.e. x, u) will be recorded
         "stp_pop_recorded" : [0, 1],
         # fraction of the selective population to be recorded for stp data

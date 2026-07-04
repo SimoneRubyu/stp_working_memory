@@ -74,7 +74,7 @@ simulation_p = {
         # save spike data to file
         "save_to_file" : True,
         # save STP data to file
-        "stp_recording" : False,
+        "stp_recording" : True,
         # selective population for which the STP params (i.e. x, u) will be recorded
         "stp_pop_recorded" : [0, 1],
         # fraction of the selective population to be recorded for stp data
@@ -94,7 +94,7 @@ network.add_background_input(start=0.0, stop=tsim+tpresim)
 #network.add_nonspecific_readout_signal(origin=[tpresim+1100.0])
 
 # to reproduce Figure 1B and 1C
-network.add_item_loading_signals(pop_id=[0], origin=[tpresim])
+network.add_item_loading_signals(pop_id=[0], origin=[tpresim], t_stop=[350.0])
 
 
 # save used parameters into a json
@@ -108,3 +108,4 @@ network.save_spike_data()
 # plots a raster plot of all the neurons recorded
 network.raster_plot()
 #plt.show()
+

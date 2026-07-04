@@ -53,10 +53,10 @@ RM = /home/rubiu/miniforge3/envs/nestle/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target
+CMAKE_SOURCE_DIR = /home/rubiu/stp_working_memory/target
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target
+CMAKE_BINARY_DIR = /home/rubiu/stp_working_memory/target
 
 # Utility rule file for dist.
 
@@ -67,8 +67,8 @@ include CMakeFiles/dist.dir/compiler_depend.make
 include CMakeFiles/dist.dir/progress.make
 
 CMakeFiles/dist:
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Creating a source distribution from nestml_d4e3ea233c764222ae38be923b259f5e_module..."
-	/usr/bin/gmake package_source
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/rubiu/stp_working_memory/target/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Creating a source distribution from nestml_01cce770981247868b11f13d820934c5_module..."
+	/home/rubiu/miniforge3/envs/nestle/bin/make package_source
 
 CMakeFiles/dist.dir/codegen:
 .PHONY : CMakeFiles/dist.dir/codegen
@@ -86,6 +86,6 @@ CMakeFiles/dist.dir/clean:
 .PHONY : CMakeFiles/dist.dir/clean
 
 CMakeFiles/dist.dir/depend:
-	cd /home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target /home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target /home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target /home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target /home/rubiu/nestudio/stp_parte/working_memory_spiking_network/target/CMakeFiles/dist.dir/DependInfo.cmake "--color=$(COLOR)" dist
+	cd /home/rubiu/stp_working_memory/target && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/rubiu/stp_working_memory/target /home/rubiu/stp_working_memory/target /home/rubiu/stp_working_memory/target /home/rubiu/stp_working_memory/target /home/rubiu/stp_working_memory/target/CMakeFiles/dist.dir/DependInfo.cmake "--color=$(COLOR)" dist
 .PHONY : CMakeFiles/dist.dir/depend
 

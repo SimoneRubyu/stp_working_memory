@@ -1,5 +1,5 @@
 
-# nestml_d4e3ea233c764222ae38be923b259f5e_module/CMakeLists.txt
+# nestml_01cce770981247868b11f13d820934c5_module/CMakeLists.txt
 #
 # This file is part of NEST.
 #
@@ -33,14 +33,14 @@
 cmake_minimum_required( VERSION 3.19 )
 
 # 1) Name your module here, i.e. add later with -Dexternal-modules=${moduleName}:
-set( SHORT_NAME nestml_d4e3ea233c764222ae38be923b259f5e_module )
+set( SHORT_NAME nestml_01cce770981247868b11f13d820934c5_module )
 
 #    the complete module name is here:
 set( MODULE_NAME ${SHORT_NAME} )
 
 # 2) Add all your sources here
 set( MODULE_SOURCES
-    nestml_d4e3ea233c764222ae38be923b259f5e_module.h nestml_d4e3ea233c764222ae38be923b259f5e_module.cpp
+    nestml_01cce770981247868b11f13d820934c5_module.h nestml_01cce770981247868b11f13d820934c5_module.cpp
     
     )
 
