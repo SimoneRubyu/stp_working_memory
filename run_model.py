@@ -22,30 +22,35 @@ else:
 
 # average variation of membrane potential elicited by external current [mV]
 eta_exc = 23.7
+eta_inh = 20.5
 # short-term plasticity variable u at the beginning of the simulation
 u_start = 0.19
 # network params dict
 # here add the parameters to be edited. The rest of the parameters are in model/default_params.py
 network_p = {
     # number of excitatory neurons
-    'N_exc' : 800,
+    'N_exc' : 4000,
     # number of inhibitory neurons
-    'N_inh' : 200,
+    'N_inh' : 1000,
     # excitatory input current [mV]
     'eta_exc': eta_exc,
+    # inhibitory input current [mV]
+    'eta_inh' : eta_inh,
+    # probability of synaptic contact
+    'c' : 0.40,
     'poisson_bkg':{'allow': True},
     # current used to go back to the spontaneous activity
-    'eta_exc_end': 22.7 - eta_exc,
+    'eta_exc_end': eta_exc - eta_exc,
     'stp_params' : {'u0': u_start, 'tau_F': 1500.0, 'tau_D': 200.0, 
                     'u0_normal_dist' : {'allow' : True, 'std' : 0.04},
                     'x0_uniform_dist' : {'allow' : True},
                     'tauF_normal_dist' : {'allow' : False, 'std' : 375},
                     'tauD_normal_dist' : {'allow' : False, 'std' : 55}},
-    'syn_params' : {'autapses' : True, 'multapses' : False, 
+    'syn_params' : {'autapses' : True, 'multapses' : True, 
                     'Jp_lognormal_dist' : {'allow' : False, 'std' : 0.36},
                     'Jb_lognormal_dist' : {'allow' : False, 'std' : 0.08},
-                    'facil_frac' : 1.0}}
-
+                    'facil_frac' : 1.0},
+    'stimulation_params' : {'A_cue' : 1.15}}
 # presimulation time (i.e. time in which the network stays in the spontaneous activity)
 tpresim = 3000.0
 # simulation time

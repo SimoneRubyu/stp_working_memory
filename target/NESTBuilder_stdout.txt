@@ -7,10 +7,10 @@
 -- Configuring done (1.2s)
 -- Generating done (0.0s)
 -- Build files have been written to: /home/rubiu/stp_working_memory/target
-[ 50%] Building CXX object CMakeFiles/nestml_01cce770981247868b11f13d820934c5_module_module.dir/nestml_01cce770981247868b11f13d820934c5_module.cpp.o
-[100%] Linking CXX shared module nestml_01cce770981247868b11f13d820934c5_module.so
-[100%] Built target nestml_01cce770981247868b11f13d820934c5_module_module
-[100%] Built target nestml_01cce770981247868b11f13d820934c5_module_module
+[ 50%] Building CXX object CMakeFiles/nestml_21d11e81851749b295342aa5c7766421_module_module.dir/nestml_21d11e81851749b295342aa5c7766421_module.cpp.o
+[100%] Linking CXX shared module nestml_21d11e81851749b295342aa5c7766421_module.so
+[100%] Built target nestml_21d11e81851749b295342aa5c7766421_module_module
+[100%] Built target nestml_21d11e81851749b295342aa5c7766421_module_module
 Install the project...
 -- Install configuration: ""
--- Installing: /tmp/nestml_target_7kboitmj/nestml_01cce770981247868b11f13d820934c5_module.so
+-- Installing: /tmp/nestml_target_7v62_rr5/nestml_21d11e81851749b295342aa5c7766421_module.so

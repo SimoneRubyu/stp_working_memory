@@ -34,6 +34,7 @@ n_inh_neurons = ff_network_params["N_inh"]
 
 # average variation of membrane potential elicited by external current [mV]
 eta_exc = 22.7
+eta_inh = 21.7
 # short-term plasticity variable u at the beginning of the simulation
 u_start = 0.19
 # network params dict
@@ -49,9 +50,11 @@ network_p = {
     'N_inh' : n_inh_neurons,
     # excitatory input current [mV]
     'eta_exc': eta_exc,
+    # inhibitory input current [mV]
+    'eta_inh' : eta_inh,
     'poisson_bkg':{'allow': True},
     # current used to go back to the spontaneous activity
-    'eta_exc_end': 22.7 - eta_exc,
+    'eta_exc_end': eta_exc - eta_exc,
     'stp_params' : {'u0': u_start, 'tau_F': 1500.0, 'tau_D': 200.0, 
                     'u0_normal_dist' : {'allow' : True, 'std' : 0.04},
                     'x0_uniform_dist' : {'allow' : True},
@@ -60,7 +63,8 @@ network_p = {
     'syn_params' : {'autapses' : True, 'multapses' : True, 
                     'Jp_lognormal_dist' : {'allow' : False, 'std' : 0.36},
                     'Jb_lognormal_dist' : {'allow' : False, 'std' : 0.08},
-                    'facil_frac' : 1.0}}
+                    'facil_frac' : 1.0},
+    'stimulation_params' : {'A_cue' : 1.15}}
 
 # presimulation time (i.e. time in which the network stays in the spontaneous activity)
 tpresim = 3000.0

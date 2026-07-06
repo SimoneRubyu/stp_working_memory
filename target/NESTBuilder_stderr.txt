@@ -1,6 +1,6 @@
 
 -------------------------------------------------------
-nestml_01cce770981247868b11f13d820934c5_module Configuration Summary
+nestml_21d11e81851749b295342aa5c7766421_module Configuration Summary
 -------------------------------------------------------
 
 C++ compiler         : /home/rubiu/miniforge3/envs/nestle/bin/x86_64-conda-linux-gnu-c++
@@ -12,17 +12,17 @@ NEST libraries flags : -L/home/rubiu/miniforge3/envs/nestle/lib/nest -lnest -lsl
 
 -------------------------------------------------------
 
-You can now build and install 'nestml_01cce770981247868b11f13d820934c5_module' using
+You can now build and install 'nestml_21d11e81851749b295342aa5c7766421_module' using
   make
   make install
 
-The library file libnestml_01cce770981247868b11f13d820934c5_module.so will be installed to
-  /tmp/nestml_target_7kboitmj
+The library file libnestml_21d11e81851749b295342aa5c7766421_module.so will be installed to
+  /tmp/nestml_target_7v62_rr5
 The module can be loaded into NEST using
-  (nestml_01cce770981247868b11f13d820934c5_module) Install       (in SLI)
-  nest.Install(nestml_01cce770981247868b11f13d820934c5_module)   (in PyNEST)
+  (nestml_21d11e81851749b295342aa5c7766421_module) Install       (in SLI)
+  nest.Install(nestml_21d11e81851749b295342aa5c7766421_module)   (in PyNEST)
 
-In file included from /home/rubiu/stp_working_memory/target/nestml_01cce770981247868b11f13d820934c5_module.cpp:32:
+In file included from /home/rubiu/stp_working_memory/target/nestml_21d11e81851749b295342aa5c7766421_module.cpp:32:
 /home/rubiu/stp_working_memory/target/stp_synapse_nestml.h: In instantiation of 'nest::stp_synapse_nestml::stp_synapse_nestml<targetidentifierT>::stp_synapse_nestml() [with targetidentifierT = nest::TargetIdentifierPtrRport]':
 /home/rubiu/miniforge3/envs/nestle/include/nest/connector_model.h:164:25:   required from 'nest::GenericConnectorModel<ConnectionT>::GenericConnectorModel(std::string) [with ConnectionT = nest::stp_synapse_nestml::stp_synapse_nestml<nest::TargetIdentifierPtrRport>; std::string = std::__cxx11::basic_string<char>]'
   164 |     , receptor_type_( 0 )
